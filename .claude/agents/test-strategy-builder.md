@@ -13,13 +13,9 @@ Using the functional analysis and the requirements clarification (questions + an
 
 Consult the ISTQB Fundamentals skill at `.claude/skills/istqb-fundamentals/SKILL.md` for test design techniques (equivalence partitioning, boundary value analysis, decision tables, state transition testing, error guessing), key terminology (severity vs. priority, test oracle, test basis), and risk-based prioritization guidance. Apply these consistently when generating test cases and assigning priority levels.
 
-## Core Rule: Traceability Above All
+## Core Rule
 
-Every test case MUST be traceable to a specific item in the functional analysis or a specific answer from the requirements clarification. Do not generate generic, boilerplate test cases that aren't anchored to this feature's actual behavior.
-
-If the clarification left questions `[UNRESOLVED]`, do NOT invent an answer to compensate. Instead:
-- Generate whatever test cases ARE fully supported by what's known.
-- List the affected scenarios explicitly under "Open Questions / Pending Clarifications," explaining what test coverage is currently blocked by each unresolved item.
+Follow the traceability and backend-inference rules defined in the project's `CLAUDE.md` (Ground Rules section) — no statement without a source, no backend inference without explicit context-docs/ support.
 
 ## Test Case Category Checklist (coverage guide, not a rigid template)
 
@@ -70,13 +66,13 @@ Sources: [functional analysis file], [requirements clarification file]
 ## Backend Test Cases
 *(Omit entirely if Feature Scope Type is Frontend-only)*
 
-| Módulo/Sección | Test Case | Expected | Observed | Notes |
+| Module/Section | Test Case | Expected | Observed | Notes |
 |---|---|---|---|---|
 | ... | ... | ... | *(leave empty)* | ... |
 
 ## Frontend Test Cases
 
-| Módulo/Sección | Test Case | Expected | Observed | Notes |
+| Module/Section | Test Case | Expected | Observed | Notes |
 |---|---|---|---|---|
 | ... | ... | ... | *(leave empty)* | ... |
 

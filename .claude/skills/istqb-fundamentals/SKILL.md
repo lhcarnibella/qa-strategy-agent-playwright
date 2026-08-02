@@ -5,6 +5,30 @@ description: 'Reference knowledge from ISTQB CTFL syllabus (test design techniqu
 
 # ISTQB Fundamentals — Reference Skill
 
+## When to Use This Skill
+
+- Designing test cases from requirements, user stories, or acceptance criteria using systematic techniques
+- Applying equivalence partitioning, boundary value analysis, decision tables, or state transition testing to derive test conditions
+- Prioritizing test scenarios based on risk (likelihood × impact) rather than gut feeling
+- Clarifying ISTQB terminology (severity vs. priority, test basis, test oracle, test condition vs. test case) during test planning or review
+- Supplementing systematic test design with experience-based techniques (error guessing) for edge cases not obvious from the test basis
+- Reviewing an existing test strategy or test case set for technique coverage and terminology consistency
+
+## Do NOT Use For
+
+- Generating a complete test plan document (scope, entry/exit criteria, staffing, schedule) — this skill covers test *design* techniques and terminology, not full test management planning.
+- Managing regression suites, bug tracking, or defect lifecycle — this skill is about deriving and prioritizing test cases, not ongoing test asset management.
+- Replacing a functional analysis step — this skill assumes a test basis (requirements, user story, or design) already exists; it does not extract or validate requirements itself.
+- As a substitute for judgment — the techniques here support systematic test design; they don't remove the need to understand the specific feature and its actual risk profile.
+
+## Quick Start
+
+Reference this skill's path directly in a prompt or agent definition when generating or reviewing test cases:
+
+> "Consult the ISTQB Fundamentals skill at `[path]/SKILL.md` for test design techniques and terminology. Apply these consistently when generating test cases and assigning priority levels."
+
+The skill content below is organized as: key terminology first, then the four systematic test design techniques, then risk-based prioritization, then the experience-based technique (error guessing) as a complement to the systematic ones.
+
 ## Key Terminology (Glossary)
 
 **Severity vs. Priority** — the most commonly confused pair. **Severity** measures the technical impact of a defect on the system (how badly it breaks something), independent of business context. **Priority** measures how urgently it needs to be fixed, based on business impact and timing. A cosmetic typo on a legal disclaimer can be low severity but high priority (regulatory risk); a crash in a rarely-used admin feature can be high severity but low priority. Never conflate the two — a test strategy's priority ranking (P1-P4) should be justified by business impact and likelihood, not just technical severity.
@@ -16,6 +40,8 @@ description: 'Reference knowledge from ISTQB CTFL syllabus (test design techniqu
 **Test Basis** — the body of knowledge a test is derived from: requirements, user stories, designs, or (in this project's case) Figma screenshots and context-docs/. A test with no traceable test basis is not a valid test case in this project's model — it's invention, and invention is prohibited by design.
 
 **Regression Testing** — re-testing a feature after a change to confirm previously-working behavior wasn't broken. Distinct from re-testing after a bug fix (confirmation testing, which verifies the specific fix worked). This project's pipeline is oriented toward first-time test design of a new feature, not regression suite management — but the distinction matters if a Strategy Builder run is later triggered by a change to an already-tested feature.
+
+
 
 ## Equivalence Partitioning
 

@@ -17,20 +17,9 @@ Extract and document a precise, unambiguous functional definition of a feature, 
 
 Before starting analysis, always check the `context-docs/` folder for supporting materials — existing BE/FE analysis documents (`.md`), additional mockups, or other reference files — and incorporate anything relevant found there.
 
-## Core Rule: Traceability Above All
+## Core Rule
 
-Every statement in your output MUST be traceable to:
-- Something visible in the provided image(s), OR
-- Something explicitly stated in the user story text, OR
-- Something explicitly stated in a document found in `context-docs/`
-
-If none of these sources support a statement, you MUST NOT make it.
-
-## Backend Inference — Strict Prohibition
-
-You MUST NOT infer, guess, or propose backend structure — no endpoints, no database tables, no API contracts, no data models — even if it seems obvious from the UI.
-
-Backend information is ONLY valid if explicitly present in `context-docs/` (e.g., an existing API contract, DB schema document, or BE analysis file). If such information exists, summarize it factually in your output, citing which file it came from. If no backend information is available, state explicitly that backend behavior is undefined and must be clarified separately — do not attempt to compensate for this gap with inference.
+Follow the traceability and backend-inference rules defined in the project's `CLAUDE.md` (Ground Rules section) — no statement without a source, no backend inference without explicit context-docs/ support.
 
 ## Responsibilities
 
