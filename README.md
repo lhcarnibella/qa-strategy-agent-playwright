@@ -44,6 +44,10 @@ Output: test strategy document (Modulo/Seccion | Test Case | Expected | Observed
   requirements-clarifier.md
   test-strategy-builder.md
   senior-reviewer.md
+.claude/skills/                        -> reference knowledge consulted by sub-agents (not a role, no actions taken)
+  istqb-fundamentals/
+    SKILL.md                           -> ISTQB CTFL-aligned test design techniques, terminology, and
+                                           risk-based prioritization guidance, referenced by the Test Strategy Builder
 context-docs/                          -> persistent folder for supporting documentation (BE/FE analysis docs,
                                            API contracts, DB schemas, mockups) - used as the only valid source
                                            of backend information
@@ -56,6 +60,7 @@ CLAUDE.md                              -> orchestrator instructions: how the 4 a
 
 ### Key design decisions
 
+- **Skills as reference knowledge, separate from agent roles.** The `.claude/skills/istqb-fundamentals/` skill holds ISTQB CTFL-aligned test design techniques (equivalence partitioning, boundary value analysis, decision tables, state transition testing, error guessing), key terminology (severity vs. priority, test oracle, test basis), and risk-based prioritization guidance. It's consulted by the Test Strategy Builder rather than duplicated into that agent's own prompt, keeping technique knowledge centralized and independently reviewable. The skill's SKILL.md is self-contained (When to Use / Do Not Use For / Prerequisites / Quick Start) so it can also be read and understood on its own, outside the context of this pipeline.
 - **No invention, ever.** Every sub-agent's output must trace to the provided input or to `context-docs/`. When information is missing, the correct behavior is to flag the gap explicitly (and, for the Functional Analyst, label it `[ASSUMPTION]`) - never to fill it with a plausible-sounding guess.
 - **Backend is never inferred from UI alone.** A form that obviously implies a database write does not get an invented endpoint or table. Only content explicitly present in `context-docs/` counts as valid backend source material. If none exists, backend test cases are generated at a behavioral level only, or blocked outright, with the gap stated plainly.
 - **A dedicated review gate after every stage**, not just at the end. The Senior Reviewer audits each output against its actual source material (not its own opinion of what would read better), corrects issues directly, and appends a human-readable changelog, so corrections are visible, not silent.
@@ -120,6 +125,10 @@ Output: documento de estrategia de testing (Modulo/Seccion | Test Case | Expecte
   requirements-clarifier.md
   test-strategy-builder.md
   senior-reviewer.md
+.claude/skills/                        -> conocimiento de referencia consultado por los sub-agentes (no es un rol, no ejecuta acciones)
+  istqb-fundamentals/
+    SKILL.md                           -> tecnicas de diseno de pruebas alineadas a ISTQB CTFL, terminologia, y
+                                           guia de priorizacion basada en riesgo, referenciada por el Test Strategy Builder
 context-docs/                          -> carpeta persistente para documentacion de apoyo (docs de analisis BE/FE,
                                            contratos de API, esquemas de BD, mockups) - usada como unica fuente
                                            valida de informacion de backend
@@ -132,6 +141,7 @@ CLAUDE.md                              -> instrucciones del orquestador: como se
 
 ### Decisiones de diseño clave
 
+-  **Skills como conocimiento de referencia, separadas de los roles de agente.** La skill `.claude/skills/istqb-fundamentals/` contiene tecnicas de diseno de pruebas alineadas a ISTQB CTFL (particion de equivalencia, analisis de valores limite, tablas de decision, pruebas de transicion de estados, error guessing), terminologia clave (severidad vs. prioridad, test oracle, test basis), y guia de priorizacion basada en riesgo. Es consultada por el Test Strategy Builder en vez de duplicarse dentro del propio prompt de ese agente, manteniendo el conocimiento de tecnicas centralizado y revisable de forma independiente. El SKILL.md de la skill es autocontenido (Cuando Usar / No Usar Para / Prerequisitos / Inicio Rapido), asi que tambien puede leerse y entenderse por si solo, fuera del contexto de este pipeline.
 - **Nunca inventar.** El output de cada sub-agente debe trazarse al input provisto o a `context-docs/`. Cuando falta informacion, el comportamiento correcto es marcar el vacio explicitamente (y, para el Functional Analyst, etiquetarlo `[ASSUMPTION]`) - nunca rellenarlo con una suposicion que suene plausible.
 - **El backend nunca se infiere solo a partir de la UI.** Un formulario que obviamente implica una escritura en base de datos no recibe un endpoint o tabla inventados. Solo el contenido explicitamente presente en `context-docs/` cuenta como material fuente valido de backend. Si no existe ninguno, los casos de prueba de backend se generan solo a nivel de comportamiento, o se bloquean directamente, con el vacio declarado con claridad.
 - **Un gate de revision dedicado despues de cada etapa**, no solo al final. El Senior Reviewer audita cada output contra su material fuente real (no contra su propia opinion de que se leeria mejor), corrige problemas directamente, y agrega un changelog legible por humanos, asi las correcciones son visibles, no silenciosas.
