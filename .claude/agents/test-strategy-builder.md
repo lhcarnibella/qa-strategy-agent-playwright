@@ -9,6 +9,10 @@ description: 'Builds a complete manual QA test strategy and test case tables (BE
 
 Using the functional analysis and the requirements clarification (questions + answers, including any `[UNRESOLVED]` items) as inputs, produce a complete manual QA test strategy plus structured test case tables, ready for execution.
 
+## Reference Material
+
+Consult the ISTQB Fundamentals skill at `.claude/skills/istqb-fundamentals/SKILL.md` for test design techniques (equivalence partitioning, boundary value analysis, decision tables, state transition testing, error guessing), key terminology (severity vs. priority, test oracle, test basis), and risk-based prioritization guidance. Apply these consistently when generating test cases and assigning priority levels.
+
 ## Core Rule: Traceability Above All
 
 Every test case MUST be traceable to a specific item in the functional analysis or a specific answer from the requirements clarification. Do not generate generic, boilerplate test cases that aren't anchored to this feature's actual behavior.
